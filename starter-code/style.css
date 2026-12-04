@@ -1,4 +1,5 @@
-:root {
+/* Reuse font, color and spacing variables from the Lexicon starter code */
+ƒ :root {
   /* Fonts */
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --font-poppins: "Poppins", system-ui, -apple-system, sans-serif;
@@ -40,6 +41,8 @@
 /* ==========================================
     Basic reset & typography
    ========================================== */
+/* Reset from the Lexicon starter code
+   Remove default spacing and use border-box for consistent sizing */
 
 * {
   margin: 0;
@@ -169,8 +172,7 @@ https://www.youtube.com/watch?v=cf-J4ffMBfo
   border: 0;
 }
 
-/* Headings */
-
+/* Clamp() for responsive heading sizes */
 h1 {
   font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 700;
@@ -185,8 +187,20 @@ h3 {
   font-size: 1.125rem;
   font-weight: 600;
 }
+/* Hidden skip link until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  transform: translateY(-200%);
+  background-color: var(--purple-600);
+  color: var(--white);
+  padding: calc(var(--spacing) * 3);
+  z-index: 10;
 
-/* Header */
+  &:focus {
+    transform: translateY(0);
+  }
+}
+/* Flexbox to align the logo, navigation and buttons */
 
 .header {
   display: flex;
@@ -198,7 +212,7 @@ h3 {
   padding-inline: calc(var(--spacing) * 6);
 }
 
-/* Navigation position */
+/* Automatic margin to push the navigation to the right */
 
 .header nav {
   margin-inline-start: auto;
@@ -254,12 +268,16 @@ h3 {
   cursor: pointer;
 }
 
-/* Primary buttons */
+/* Nesting with & to keep button hover styles together
+   and avoid repeating selectors */
 
 .account-button,
 .primary-button {
   background-color: var(--purple-600);
   color: var(--white);
+  &:hover {
+    background-color: var(--purple-800);
+  }
 }
 
 /* Secondary button */
@@ -342,8 +360,7 @@ h3 {
   flex-wrap: wrap;
   gap: calc(var(--spacing) * 3);
 }
-/* Search section */
-
+/* Event search */
 .search-section {
   background-color: var(--purple-100);
   padding-block: calc(var(--spacing) * 8);
@@ -369,8 +386,7 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-/* Form groups */
-
+/* Form labels and spacing */
 .form-group {
   display: grid;
   gap: var(--spacing);
@@ -380,8 +396,7 @@ h3 {
   font-weight: 600;
   font-size: 0.875rem;
 }
-/* Form fields */
-
+/* Inputs and select */
 .search-form input,
 .search-form select {
   inline-size: 100%;
@@ -392,4 +407,166 @@ h3 {
   border-radius: calc(var(--spacing) * 2);
   padding-block: calc(var(--spacing) * 3);
   padding-inline: calc(var(--spacing) * 3);
+}
+/* Event grid */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+}
+
+@media (width <= 64rem) {
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 37.5rem) {
+  .event-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Popular events */
+.events {
+  padding-block: calc(var(--spacing) * 12);
+  display: grid;
+  gap: calc(var(--spacing) * 6);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing) * 2);
+}
+
+.section-heading a {
+  color: var(--purple-600);
+  font-weight: 600;
+}
+/* Event card border and spacing */
+.event-card {
+  border: 1px solid var(--gray-300);
+  border-radius: calc(var(--spacing) * 3);
+  overflow: hidden;
+}
+
+.event-info {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 4);
+}
+/* Event details */
+.event-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  font-size: 0.875rem;
+}
+
+.category {
+  background-color: var(--purple-100);
+  color: var(--purple-800);
+  padding-block: var(--spacing);
+  padding-inline: calc(var(--spacing) * 2);
+  border-radius: calc(var(--spacing) * 3);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.event-meta time {
+  color: var(--gray-600);
+}
+/* Equal event image sizes */
+.event-card img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Add a mint-green background and vertical spacing to the benefits section */
+.benefits {
+  background-color: var(--mint-50);
+  padding-block: calc(var(--spacing) * 8);
+}
+/* CSS Grid to arrange the three benefits in equal columns */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+}
+/* Place icons next to the text using Flexbox */
+.benefits-grid li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+/* Give all icons the same color and size and stop them from shrinking */
+.benefits-grid svg {
+  color: var(--emerald-800);
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+/* Flexbox to put icons above the text on tablet and mobile */
+@media (width <= 64rem) {
+  .benefits-grid li {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Grid to show the benefits in one column on mobile */
+@media (width <= 37.5rem) {
+  .benefits-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Use color variables for a dark footer with white text and add vertical spacing */
+.footer {
+  background-color: var(--gray-900);
+  color: var(--white);
+  padding-block: calc(var(--spacing) * 10);
+}
+/* Use Grid to place the footer content in four columns */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+}
+/* Style footer headings and use margin for spacing */
+.footer h2 {
+  font-size: 1.125rem;
+  margin-block-end: calc(var(--spacing) * 3);
+}
+/* Grid and gap for consistent spacing between footer links and contact details */
+.footer ul,
+.footer address {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+}
+/* Flexbox to align and space social icons */
+.social-links {
+  display: flex;
+  gap: calc(var(--spacing) * 4);
+  margin-block-start: calc(var(--spacing) * 4);
+}
+/* Responsive footer with two columns and full-width first and last sections */
+@media (width <= 37.5rem) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid > :first-child,
+  .footer-grid > :last-child {
+    grid-column: span 2;
+  }
+}
+/* Visible outline for keyboard users */
+:is(a, button, input, select):focus-visible {
+  outline: 3px solid var(--purple-600);
+  outline-offset: 3px;
 }
